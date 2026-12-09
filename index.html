@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Planilha de Controle de Caixa e Estoque — R$ 50</title>
+    <meta name="description" content="Planilha de controle de caixa e estoque para lojas, MEIs e pequenos negócios. Pagamento único de R$ 50 na Hotmart (cartão, Pix ou boleto), com acesso automático após a confirmação do pagamento." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f3f6f3;
+        --surface: #ffffff;
+        --surface-2: #e9f1ea;
+        --ink: #14231a;
+        --muted: #57685d;
+        --line: #d7e1d8;
+        --green: #0b6e3f;
+        --green-dark: #074e2c;
+        --green-soft: #e2f2e7;
+        --lime: #d9f26d;
+        --red: #b3352b;
+        --red-soft: #fbeae8;
+        --amber: #9a6a12;
+        --amber-soft: #fdf3da;
+        --wa: #1faa55;
+        --wa-dark: #128c43;
+        --shadow: 0 18px 44px rgba(10, 50, 30, .14);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1410;
+          --surface: #15211a;
+          --surface-2: #1b2b21;
+          --ink: #edf4ee;
+          --muted: #a5b7aa;
+          --line: #2a3e30;
+          --green: #35c374;
+          --green-dark: #7fe0a8;
+          --green-soft: #173527;
+          --lime: #d9f26d;
+          --red: #ff8a7d;
+          --red-soft: #3a2320;
+          --amber: #f0c35c;
+          --amber-soft: #38300f;
+          --shadow: 0 18px 44px rgba(0, 0, 0, .45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img, svg { display: block; }
+      a { color: inherit; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+      /* ---------- Botões ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 56px; padding: 14px 26px;
+        border-radius: 999px; border: 0; cursor: pointer;
+        font: inherit; font-weight: 800; font-size: 1.02rem; text-decoration: none;
+        transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .btn svg { width: 22px; height: 22px; flex: none; }
+      .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 10px 26px rgba(18, 140, 67, .35); }
+      .btn-wa:hover { background: var(--wa-dark); transform: translateY(-2px); }
+      .btn-buy { background: var(--green); color: #fff; box-shadow: 0 10px 26px rgba(11, 110, 63, .32); }
+      .btn-buy:hover { background: var(--green-dark); transform: translateY(-2px); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); box-shadow: none; }
+      .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+      .btn-block { width: 100%; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 30px; }
+      .hero-grid { display: grid; grid-template-columns: 1fr; gap: 34px; align-items: center; }
+      @media (min-width: 920px) {
+        .hero { padding: 64px 0 44px; }
+        .hero-grid { grid-template-columns: 1.02fr 1fr; gap: 48px; }
+      }
+      .audience {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--green-soft); color: var(--green-dark);
+        font-weight: 700; font-size: .86rem;
+        padding: 8px 14px; border-radius: 999px; margin-bottom: 18px;
+      }
+      .audience .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+      h1 {
+        font-size: clamp(2.1rem, 6.2vw, 3.4rem);
+        line-height: 1.04; letter-spacing: -0.02em; font-weight: 900;
+        margin: 0 0 16px;
+      }
+      h1 .hl { background: linear-gradient(transparent 62%, var(--lime) 62%); padding: 0 2px; }
+      @media (prefers-color-scheme: dark) { h1 .hl { background: linear-gradient(transparent 62%, rgba(217,242,109,.32) 62%); } }
+      .hero-sub { font-size: 1.13rem; color: var(--muted); margin: 0 0 24px; max-width: 34rem; }
+      .hero-sub strong { color: var(--ink); }
+      .price-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+      .price-now { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.02em; color: var(--green-dark); line-height: 1; }
+      .price-note { color: var(--muted); font-weight: 600; font-size: .95rem; }
+      .hero-ctas { display: flex; flex-direction: column; gap: 12px; }
+      @media (min-width: 560px) { .hero-ctas { flex-direction: row; flex-wrap: wrap; } }
+      .hero-points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 9px; }
+      .hero-points li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .98rem; }
+      .hero-points svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--green); }
+
+      /* ---------- Prévia da planilha ---------- */
+      .sheet {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .sheet-bar {
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+      }
+      .sheet-bar .d { width: 11px; height: 11px; border-radius: 50%; }
+      .sheet-bar .file { margin-left: 8px; font-size: .83rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sheet-tabs { display: flex; gap: 4px; padding: 10px 14px 0; }
+      .sheet-tabs span {
+        font-size: .8rem; font-weight: 700; padding: 7px 13px; border-radius: 9px 9px 0 0;
+        color: var(--muted); border: 1px solid transparent; border-bottom: 0;
+      }
+      .sheet-tabs span.on { background: var(--green-soft); color: var(--green-dark); border-color: var(--line); }
+      .sheet-body { padding: 14px 16px 18px; }
+      .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+      .kpi { background: var(--surface-2); border-radius: 12px; padding: 10px 11px; min-width: 0; }
+      .kpi small { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+      .kpi b { font-size: clamp(.86rem, 3.4vw, 1.05rem); font-weight: 800; white-space: nowrap; }
+      .kpi.in b { color: var(--green); } .kpi.out b { color: var(--red); }
+      table.grid { width: 100%; border-collapse: collapse; font-size: .8rem; }
+      table.grid th {
+        text-align: left; font-size: .68rem; letter-spacing: .05em; text-transform: uppercase;
+        color: var(--muted); padding: 6px 7px; border-bottom: 2px solid var(--line);
+      }
+      table.grid td { padding: 7px; border-bottom: 1px solid var(--line); font-weight: 600; }
+      table.grid td.num, table.grid th.num { text-align: right; }
+      td.pos { color: var(--green); } td.neg { color: var(--red); }
+      .stock { margin-top: 16px; border-top: 2px dashed var(--line); padding-top: 14px; }
+      .stock h4 { margin: 0 0 9px; font-size: .82rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+      .stock-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .86rem; font-weight: 600; }
+      .stock-row:last-child { border-bottom: 0; }
+      .stock-row .name { flex: 1; min-width: 0; }
+      .pill { font-size: .72rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+      .pill.ok { background: var(--green-soft); color: var(--green-dark); }
+      .pill.low { background: var(--amber-soft); color: var(--amber); }
+      .sheet-cap { text-align: center; color: var(--muted); font-size: .85rem; margin: 12px 4px 0; }
+
+      /* ---------- Seções ---------- */
+      section { padding: 46px 0; }
+      section + section { border-top: 1px solid var(--line); }
+      h2 { font-size: clamp(1.55rem, 4.6vw, 2.15rem); line-height: 1.12; letter-spacing: -0.015em; font-weight: 900; margin: 0 0 12px; max-width: 38rem; }
+      .sec-sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; max-width: 40rem; }
+
+      .versus { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 760px) { .versus { grid-template-columns: 1fr 1fr; } }
+      .vs-card { border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); background: var(--surface); }
+      .vs-card.bad { background: var(--red-soft); border-color: transparent; }
+      .vs-card.good { background: var(--green-soft); border-color: transparent; }
+      .vs-card h3 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 800; }
+      .vs-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+      .vs-card li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .97rem; }
+      .vs-card li svg { width: 19px; height: 19px; flex: none; margin-top: 2px; }
+      .vs-card.bad svg { color: var(--red); } .vs-card.good svg { color: var(--green); }
+
+      .features { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 700px) { .features { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .features { grid-template-columns: repeat(3, 1fr); } }
+      .feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .feat .ic {
+        width: 46px; height: 46px; border-radius: 13px; background: var(--green-soft); color: var(--green-dark);
+        display: grid; place-items: center; margin-bottom: 14px;
+      }
+      .feat .ic svg { width: 24px; height: 24px; }
+      .feat h3 { margin: 0 0 7px; font-size: 1.04rem; font-weight: 800; }
+      .feat p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+      .tabs-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      @media (min-width: 760px) { .tabs-list { grid-template-columns: 1fr 1fr; } }
+      .tab-item { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-items: flex-start; }
+      .tab-item .n {
+        flex: none; width: 40px; height: 40px; border-radius: 50%;
+        background: var(--green); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 1rem;
+      }
+      .tab-item h3 { margin: 2px 0 5px; font-size: 1.02rem; font-weight: 800; }
+      .tab-item p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+      .steps { display: grid; grid-template-columns: 1fr; gap: 14px; counter-reset: step; }
+      @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; }
+      .step .num { font-size: 2.6rem; font-weight: 900; color: var(--green); opacity: .22; line-height: 1; }
+      .step h3 { margin: 8px 0 7px; font-size: 1.08rem; font-weight: 800; }
+      .step p { margin: 0; color: var(--muted); font-size: .96rem; }
+      .step p strong { color: var(--ink); }
+
+      /* ---------- Preço ---------- */
+      .price-band { background: var(--green-dark); color: #eafaf0; border-radius: 26px; padding: 34px 26px; }
+      @media (prefers-color-scheme: dark) { .price-band { background: #123524; } }
+      .price-band-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+      @media (min-width: 860px) { .price-band-grid { grid-template-columns: 1.15fr .85fr; gap: 44px; } }
+      .price-band h2 { color: #fff; margin-bottom: 10px; }
+      .price-band .sec-sub { color: #bfe6cd; margin-bottom: 20px; }
+      .price-band ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .price-band li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+      .price-band li svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--lime); }
+      .price-box { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 26px; text-align: center; }
+      .price-box small { font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .74rem; color: #bfe6cd; }
+      .price-box .big { font-size: 3.4rem; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+      .price-box .once { color: #bfe6cd; font-weight: 600; margin: 4px 0 20px; }
+      .price-box .btn-wa { background: #fff; color: #0a5c31; box-shadow: none; width: 100%; }
+      .price-box .btn-wa:hover { background: var(--lime); color: #12300f; }
+      .price-box .btn-buy { background: #fff; color: #0a5c31; box-shadow: none; width: 100%; }
+      .price-box .btn-buy:hover { background: var(--lime); color: #12300f; }
+      .price-box .pix { margin-top: 14px; font-size: .88rem; color: #bfe6cd; font-weight: 600; }
+
+      /* ---------- FAQ ---------- */
+      .faq { display: grid; gap: 10px; max-width: 760px; }
+      details.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+      details.faq-item summary {
+        cursor: pointer; list-style: none; font-weight: 800; font-size: 1rem;
+        padding: 18px 20px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      }
+      details.faq-item summary::-webkit-details-marker { display: none; }
+      details.faq-item summary .chev { flex: none; width: 20px; height: 20px; color: var(--muted); transition: transform .2s ease; }
+      details.faq-item[open ] summary .chev { transform: rotate(180deg); }
+      details.faq-item .a { padding: 0 20px 18px; color: var(--muted); font-size: .97rem; }
+      details.faq-item .a p { margin: 0; }
+
+      /* ---------- Páginas para lojas ---------- */
+      .lojas { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 34px 26px; overflow: hidden; }
+      .lojas-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+      @media (min-width: 860px) { .lojas-grid { grid-template-columns: 1.1fr .9fr; gap: 40px; } }
+      .lojas h2 { margin-bottom: 10px; }
+      .lojas p.lead { color: var(--muted); margin: 0 0 18px; font-size: 1.03rem; }
+      .lojas ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+      .lojas li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .98rem; }
+      .lojas li svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--green); }
+      .browser {
+        border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg);
+        box-shadow: var(--shadow);
+      }
+      .browser-bar { display: flex; align-items: center; gap: 7px; padding: 10px 13px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+      .browser-bar .d { width: 10px; height: 10px; border-radius: 50%; }
+      .browser-bar .url { margin-left: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: .72rem; font-weight: 700; color: var(--muted); padding: 4px 12px; }
+      .browser-body { padding: 20px; }
+      .browser-body .shop-name { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.01em; }
+      .browser-body .shop-sub { color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+      .browser-body .prod-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+      .browser-body .prod { background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 11px; font-size: .8rem; font-weight: 700; }
+      .browser-body .prod b { display: block; font-size: .92rem; color: var(--green-dark); margin-top: 3px; }
+      .browser-body .fake-btn { background: var(--wa); color: #fff; text-align: center; font-weight: 800; font-size: .88rem; border-radius: 999px; padding: 11px; }
+
+      /* ---------- Final / rodapé ---------- */
+      .final { text-align: center; padding: 52px 0 30px; }
+      .final h2 { margin-left: auto; margin-right: auto; }
+      .final p { color: var(--muted); max-width: 32rem; margin: 0 auto 24px; }
+      footer { border-top: 1px solid var(--line); padding: 26px 0 110px; color: var(--muted); font-size: .9rem; }
+      @media (min-width: 760px) { footer { padding-bottom: 34px; } }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; }
+      footer a { font-weight: 700; color: var(--green-dark); text-decoration: none; padding: 8px 0; display: inline-block; }
+
+      /* ---------- CTA fixo no celular ---------- */
+      .sticky-cta {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: var(--surface); border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex; align-items: center; gap: 14px;
+        box-shadow: 0 -8px 24px rgba(0,0,0,.08);
+      }
+      .sticky-cta .sp { line-height: 1.15; }
+      .sticky-cta .sp b { font-size: 1.3rem; font-weight: 900; display: block; }
+      .sticky-cta .sp small { color: var(--muted); font-weight: 600; font-size: .76rem; }
+      .sticky-cta .btn { flex: 1; min-height: 52px; padding: 12px 18px; font-size: .98rem; }
+      @media (min-width: 760px) { .sticky-cta { display: none; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="audience"><span class="dot"></span> Para lojas, MEIs e pequenos negócios</span>
+          <h1>Caixa e estoque sob controle, <span class="hl">sem papel e sem complicação</span></h1>
+          <p class="hero-sub">A <strong>Planilha de Controle de Caixa e Estoque</strong> organiza as entradas e saídas do seu dinheiro e a movimentação dos seus produtos em um só lugar. Você lança, ela calcula — e você enxerga o lucro de verdade.</p>
+          <div class="price-line">
+            <span class="price-now">R$ 50</span>
+            <span class="price-note">pagamento único · sem mensalidade<br />cartão, Pix ou boleto</span>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-buy" href="https://pay.hotmart.com/H108866816F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Quero a planilha por R$ 50
+            </a>
+            <a class="btn btn-ghost" href="#como-funciona">Como funciona a compra</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Funciona no Excel e no Google Planilhas — no computador e no celular</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Fórmulas prontas: é só lançar as vendas, as despesas e as mercadorias</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> A planilha chega no seu e-mail logo após a confirmação do pagamento</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="sheet" role="img" aria-label="Prévia da planilha mostrando o controle de caixa do mês e a lista de estoque com alertas de produto acabando">
+            <div class="sheet-bar">
+              <span class="d" style="background:#e0655a"></span>
+              <span class="d" style="background:#eec04f"></span>
+              <span class="d" style="background:#57b96a"></span>
+              <span class="file mono">controle-caixa-estoque.xlsx</span>
+            </div>
+            <div class="sheet-tabs">
+              <span class="on">Caixa</span><span>Estoque</span><span>Resumo do mês</span>
+            </div>
+            <div class="sheet-body">
+              <div class="kpis">
+                <div class="kpi in"><small>Entradas</small><b class="mono">R$ 3.240</b></div>
+                <div class="kpi out"><small>Saídas</small><b class="mono">R$ 1.180</b></div>
+                <div class="kpi"><small>Saldo</small><b class="mono">R$ 2.060</b></div>
+              </div>
+              <table class="grid">
+                <thead>
+                  <tr><th>Data</th><th>Descrição</th><th class="num">Entrada</th><th class="num">Saída</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">02/12</td><td>Vendas do dia</td><td class="num pos mono">450,00</td><td class="num mono">—</td></tr>
+                  <tr><td class="mono">02/12</td><td>Fornecedor</td><td class="num mono">—</td><td class="num neg mono">180,00</td></tr>
+                  <tr><td class="mono">03/12</td><td>Vendas do dia</td><td class="num pos mono">620,00</td><td class="num mono">—</td></tr>
+                  <tr><td class="mono">03/12</td><td>Aluguel da loja</td><td class="num mono">—</td><td class="num neg mono">700,00</td></tr>
+                  <tr><td class="mono">04/12</td><td>Vendas do dia</td><td class="num pos mono">385,00</td><td class="num mono">—</td></tr>
+                </tbody>
+              </table>
+              <div class="stock">
+                <h4>Estoque agora</h4>
+                <div class="stock-row"><span class="name">Camiseta básica P/M/G</span><span class="mono">38 un</span><span class="pill ok">OK</span></div>
+                <div class="stock-row"><span class="name">Caneca personalizada</span><span class="mono">6 un</span><span class="pill low">Repor</span></div>
+                <div class="stock-row"><span class="name">Caderno pautado A5</span><span class="mono">21 un</span><span class="pill ok">OK</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="sheet-cap">Prévia ilustrativa da planilha — os valores são exemplos de lançamento.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ PROBLEMA x SOLUÇÃO ============ -->
+    <section>
+      <div class="wrap">
+        <h2>Você sabe quanto sua loja lucrou este mês?</h2>
+        <p class="sec-sub">Se a resposta demora para sair, o problema não é a venda — é a falta de controle. Anotação solta em caderno e conta de cabeça custam caro no fim do mês.</p>
+        <div class="versus">
+          <div class="vs-card bad">
+            <h3>Sem controle</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Dinheiro entra e sai sem registro — e some sem explicação</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Produto acaba na prateleira e você só descobre quando o cliente pede</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Compra mercadoria que já tem parada no estoque</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg> No fim do mês, não sabe se lucrou ou só girou dinheiro</li>
+            </ul>
+          </div>
+          <div class="vs-card good">
+            <h3>Com a planilha</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Toda entrada e saída registrada, com saldo atualizado na hora</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Alerta visual quando o produto está acabando</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Saldo de cada produto sempre visível: comprou, vendeu, atualizou</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Resumo do mês pronto: entradas, saídas e resultado em uma tela</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O QUE ELA CONTROLA ============ -->
+    <section>
+      <div class="wrap">
+        <h2>O que a planilha controla por você</h2>
+        <p class="sec-sub">Feita para a rotina de quem vende todo dia: lançar leva segundos e os cálculos são automáticos.</p>
+        <div class="features">
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+            <h3>Fluxo de caixa diário</h3>
+            <p>Registre vendas, recebimentos, despesas e pagamentos dia a dia, com o saldo do caixa sempre atualizado.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+            <h3>Estoque de produtos</h3>
+            <p>Cadastre cada produto e lance entradas e saídas. O saldo em estoque é calculado automaticamente.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+            <h3>Alerta de estoque baixo</h3>
+            <p>Defina o mínimo de cada item e veja em destaque o que precisa repor antes de faltar para o cliente.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></div>
+            <h3>Resumo do mês</h3>
+            <p>Total de entradas, total de saídas e o resultado do mês em uma única aba, sem somar nada na mão.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <h3>Categorias de despesas</h3>
+            <p>Separe os gastos por tipo — aluguel, fornecedor, taxas, transporte — e descubra para onde o dinheiro vai.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+            <h3>No celular ou no PC</h3>
+            <p>Abre no Excel e no Google Planilhas. Lance a venda na hora, direto do celular, sem instalar programa pago.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABAS INCLUÍDAS ============ -->
+    <section>
+      <div class="wrap">
+        <h2>O que vem dentro da planilha</h2>
+        <p class="sec-sub">Quatro abas organizadas, com fórmulas prontas e espaço para crescer junto com a sua loja.</p>
+        <div class="tabs-list">
+          <div class="tab-item">
+            <span class="n">1</span>
+            <div>
+              <h3>Controle de Caixa</h3>
+              <p>Lançamentos diários de entradas e saídas com data, descrição, categoria e saldo acumulado automático.</p>
+            </div>
+          </div>
+          <div class="tab-item">
+            <span class="n">2</span>
+            <div>
+              <h3>Controle de Estoque</h3>
+              <p>Produtos cadastrados com entradas, saídas e saldo atual — você sabe o que tem sem contar prateleira.</p>
+            </div>
+          </div>
+          <div class="tab-item">
+            <span class="n">3</span>
+            <div>
+              <h3>Resumo do Mês</h3>
+              <p>Visão geral do período: quanto entrou, quanto saiu e qual foi o resultado, mês a mês.</p>
+            </div>
+          </div>
+          <div class="tab-item">
+            <span class="n">4</span>
+            <div>
+              <h3>Guia de Uso</h3>
+              <p>Instruções simples, passo a passo, para começar a lançar em poucos minutos — mesmo sem experiência com planilhas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section id="como-funciona">
+      <div class="wrap">
+        <h2>Comprar leva menos de 5 minutos</h2>
+        <p class="sec-sub">Compra rápida e segura pela Hotmart. Você paga e recebe a planilha automaticamente, sem precisar falar com ninguém.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Toque em comprar</h3>
+            <p>Toque no botão de compra desta página. Você vai direto para a página de pagamento segura da Hotmart.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Pague R$ 50 do seu jeito</h3>
+            <p>Na Hotmart, você escolhe como pagar: <strong>cartão de crédito, Pix ou boleto</strong>. Pagamento único, sem mensalidade.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Receba na hora</h3>
+            <p>Assim que o pagamento é confirmado, a Hotmart envia a planilha <strong>automaticamente para o seu e-mail</strong>, pronta para usar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREÇO ============ -->
+    <section style="border-top:0; padding-top:6px;">
+      <div class="wrap">
+        <div class="price-band">
+          <div class="price-band-grid">
+            <div>
+              <h2>Menos que uma pizza para organizar a loja o ano inteiro</h2>
+              <p class="sec-sub">Um sistema de gestão cobra isso por mês. Aqui você paga uma vez e a planilha é sua para sempre.</p>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Planilha completa de caixa + estoque</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Guia de uso passo a passo incluído</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Suporte para dúvidas de uso pelo WhatsApp</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Use no Excel ou no Google Planilhas, sem custo extra</li>
+              </ul>
+            </div>
+            <div class="price-box">
+              <small>Pagamento único</small>
+              <div class="big">R$ 50</div>
+              <p class="once">sem mensalidade · sua para sempre</p>
+              <a class="btn btn-buy" href="https://pay.hotmart.com/H108866816F" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                Comprar agora na Hotmart
+              </a>
+              <p class="pix">Cartão, Pix ou boleto · acesso automático após o pagamento</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section>
+      <div class="wrap">
+        <h2>Perguntas frequentes</h2>
+        <p class="sec-sub">Ficou outra dúvida? Chame no WhatsApp que respondemos na conversa.</p>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Preciso ter o Excel pago para usar?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="a"><p>Não. A planilha funciona no Excel e também no Google Planilhas, que é gratuito e roda no navegador e no celular. Você usa onde for mais fácil para você.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Como recebo a planilha depois de pagar?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="a"><p>A compra é feita na Hotmart. Assim que o pagamento de R$ 50 é confirmado, a Hotmart envia o arquivo da planilha automaticamente para o seu e-mail, pronto para abrir e usar. No cartão e no Pix, a confirmação costuma ser imediata; no boleto, leva de 1 a 2 dias úteis.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Não entendo nada de planilha. Vou conseguir usar?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="a"><p>Sim. As fórmulas já estão prontas — o seu trabalho é só digitar os valores nas colunas indicadas. A planilha inclui um guia de uso passo a passo, e você pode tirar dúvidas pelo WhatsApp.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Serve para o meu tipo de negócio?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="a"><p>Ela foi feita para lojas, MEIs e pequenos negócios que vendem produtos: varejo, papelaria, roupas, cosméticos, mercearia, artesanato e revendas em geral. Se você vende produto e movimenta caixa, ela serve.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>É pagamento único mesmo? Tem mensalidade?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="a"><p>Pagamento único de R$ 50, feito na Hotmart com cartão, Pix ou boleto. Sem mensalidade, sem renovação e sem taxa escondida: a planilha é sua para usar por tempo ilimitado.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PÁGINAS PARA LOJAS ============ -->
+    <section>
+      <div class="wrap">
+        <div class="lojas">
+          <div class="lojas-grid">
+            <div>
+              <h2>Sua loja também pode ter uma página na internet</h2>
+              <p class="lead">Além da planilha, também criamos <strong>páginas de vendas para lojas e pequenos negócios</strong> — como esta aqui. Uma página bonita, que abre rápido no celular e leva o cliente direto para o seu WhatsApp.</p>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Seus produtos e serviços apresentados de forma profissional</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Botão de WhatsApp para o cliente pedir sem sair da página</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Endereço, horários e link do Instagram em um só lugar</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ideal para divulgar no Instagram, no TikTok e no status do WhatsApp</li>
+              </ul>
+              <a class="btn btn-wa" href="https://wa.me/5541987023043?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20fazer%20uma%20p%C3%A1gina%20para%20minha%20loja.%20Pode%20me%20passar%20as%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                Pedir informações da página
+              </a>
+            </div>
+            <div class="browser" role="img" aria-label="Exemplo ilustrativo de página de loja com produtos e botão de pedido pelo WhatsApp">
+              <div class="browser-bar">
+                <span class="d" style="background:#e0655a"></span>
+                <span class="d" style="background:#eec04f"></span>
+                <span class="d" style="background:#57b96a"></span>
+                <span class="url">sualoja.com.br</span>
+              </div>
+              <div class="browser-body">
+                <div class="shop-name">Sua Loja Aqui</div>
+                <div class="shop-sub">Produtos em destaque · peça pelo WhatsApp</div>
+                <div class="prod-row">
+                  <div class="prod">Produto em destaque<b>R$ 49,90</b></div>
+                  <div class="prod">Produto em destaque<b>R$ 79,90</b></div>
+                  <div class="prod">Produto em destaque<b>R$ 29,90</b></div>
+                  <div class="prod">Produto em destaque<b>R$ 99,90</b></div>
+                </div>
+                <div class="fake-btn">Pedir pelo WhatsApp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <div class="final">
+      <div class="wrap">
+        <h2>Comece hoje a enxergar o dinheiro da sua loja</h2>
+        <p>Por R$ 50, pagos uma única vez, você recebe a planilha completa no seu e-mail e passa a controlar caixa e estoque de verdade.</p>
+        <a class="btn btn-buy" href="https://pay.hotmart.com/H108866816F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          Quero a planilha por R$ 50
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>Planilha de Controle de Caixa e Estoque · São José dos Pinhais, PR</span>
+        <span>Suporte: <a href="https://wa.me/5541987023043" target="_blank" rel="noopener">WhatsApp (41) 98702-3043</a></span>
+      </div>
+    </footer>
+
+    <!-- CTA fixo (celular) -->
+    <div class="sticky-cta">
+      <div class="sp"><b>R$ 50</b><small>pagamento único</small></div>
+      <a class="btn btn-buy" href="https://pay.hotmart.com/H108866816F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        Comprar agora
+      </a>
+    </div>
+
+  </body>
+</html>
